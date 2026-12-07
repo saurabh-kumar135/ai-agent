@@ -1,29 +1,15 @@
 services:
-  # Backend API
   - type: web
-    name: havento-backend
-    env: node
+    name: agentfirst-backend
+    env: python
     region: oregon
     plan: free
-    buildCommand: npm install
-    startCommand: npm start
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
     envVars:
-      - key: NODE_ENV
-        value: production
       - key: PORT
-        value: 10000
-      - key: MONGODB_URI
-        sync: false
+        value: 3010
       - key: SESSION_SECRET
         generateValue: true
-      - key: FRONTEND_URL
-        value: https://havento.vercel.app
-
-  # Frontend (if you want to deploy on Render instead of Vercel)
-  # - type: web
-  #   name: havento-frontend
-  #   env: static
-  #   region: oregon
-  #   plan: free
-  #   buildCommand: cd client && npm install && npm run build
-  #   staticPublishPath: client/dist
+      - key: GROQ_API_KEY
+        sync: false
