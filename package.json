@@ -1,44 +1,15 @@
 {
-  "name": "ai_agent_skill",
+  "name": "agentfirst-ai-workspace",
   "version": "1.0.0",
-  "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "tailwind": "tailwindcss -i ./views/input.css -o ./public/output.css --watch",
-    "dev": "([ -f ../antigravity_clone/venv/bin/python ] && ../antigravity_clone/venv/bin/python app.py || python app.py) & npm run tailwind",
-    "start": "[ -f ../antigravity_clone/venv/bin/python ] && ../antigravity_clone/venv/bin/python app.py || python app.py"
+    "dev": "python3 app.py & npm run tailwind",
+    "start": "uvicorn app:app --host 0.0.0.0 --port ${PORT:-3010}"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": "",
+  "license": "MIT",
   "devDependencies": {
     "autoprefixer": "^10.4.20",
-    "nodemon": "^3.1.7",
     "postcss": "^8.4.47",
     "tailwindcss": "^3.4.13"
-  },
-  "dependencies": {
-    "bcryptjs": "^3.0.2",
-    "body-parser": "^1.20.3",
-    "connect-mongodb-session": "^5.0.0",
-    "cors": "^2.8.5",
-    "dotenv": "^17.2.3",
-    "ejs": "^3.1.10",
-    "express": "^4.21.0",
-    "express-rate-limit": "^8.2.1",
-    "express-session": "^1.18.1",
-    "express-validator": "^7.2.1",
-    "helmet": "^8.1.0",
-    "mongodb": "^6.10.0",
-    "mongodb-memory-server": "^11.1.0",
-    "mongoose": "^8.12.1",
-    "multer": "^1.4.5-lts.2",
-    "mysql2": "^3.11.4",
-    "nedb-promises": "^6.2.3",
-    "nedb-session-store": "^1.1.2",
-    "nodemailer": "^8.0.7",
-    "playwright": "^1.60.0",
-    "resend": "^6.7.0"
   }
 }
